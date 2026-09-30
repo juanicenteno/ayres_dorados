@@ -1,52 +1,9 @@
 ---
     import '../styles/header.css';
     const pathname = Astro.url.pathname.replace(/\/$/, "");
-    const fitHref = (pathname === "" || pathname === "/") ? "#fit-promo" : "/#fit-promo";
 ---
 
-<div class="header_wrapper">
-    <a href={fitHref} class="marquee_bar" aria-label="FIT Argentina 2026">
-        <div class="marquee_track">
-            <div class="marquee_group">
-                <span class="marquee_logo_badge">
-                    <img src="/images/fit.png" alt="FIT 2026" class="marquee_logo_img" />
-                </span>
-                <span class="marquee_highlight">FIT 2026</span>
-                <span>¡Estaremos presentes en FIT Argentina 2026!</span>
-                <span class="marquee_sep">•</span>
-                <span class="marquee_badge">Del 26 al 29 de Septiembre · La Rural, Buenos Aires</span>
-                <span class="marquee_sep">•</span>
-                <span class="marquee_stand_badge">📍 Stand Nac – 1012</span>
-                <span class="marquee_sep">•</span>
-            </div>
-            <div class="marquee_group" aria-hidden="true">
-                <span class="marquee_logo_badge">
-                    <img src="/images/fit.png" alt="FIT 2026" class="marquee_logo_img" />
-                </span>
-                <span class="marquee_highlight">FIT 2026</span>
-                <span>¡Estaremos presentes en FIT Argentina 2026!</span>
-                <span class="marquee_sep">•</span>
-                <span class="marquee_badge">Del 26 al 29 de Septiembre · La Rural, Buenos Aires</span>
-                <span class="marquee_sep">•</span>
-                <span class="marquee_stand_badge">📍 Stand Nac – 1012</span>
-                <span class="marquee_sep">•</span>
-            </div>
-            <div class="marquee_group" aria-hidden="true">
-                <span class="marquee_logo_badge">
-                    <img src="/images/fit.png" alt="FIT 2026" class="marquee_logo_img" />
-                </span>
-                <span class="marquee_highlight">FIT 2026</span>
-                <span>¡Estaremos presentes en FIT Argentina 2026!</span>
-                <span class="marquee_sep">•</span>
-                <span class="marquee_badge">Del 26 al 29 de Septiembre · La Rural, Buenos Aires</span>
-                <span class="marquee_sep">•</span>
-                <span class="marquee_stand_badge">📍 Stand Nac – 1012</span>
-                <span class="marquee_sep">•</span>
-            </div>
-        </div>
-    </a>
-
-    <header id="header">
+<header id="header">
     <section class="content_header">
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -87,7 +44,6 @@
         </ul>
     </nav>
 </header>
-</div>
 
 <script>
     document.addEventListener('astro:page-load', () => {
