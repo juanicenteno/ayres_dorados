@@ -9,8 +9,9 @@
 }
 
 .container_footer {
-    width: 90%;
-    margin: auto;
+    width: var(--site-container);
+    max-width: var(--site-container-max);
+    margin-inline: auto;
 }
 
 .footer_img {
@@ -64,8 +65,3 @@
     }
 }
 
-@media (min-width: 1024px) {
-    .container_footer {
-        width: 70%;
-    }
-}

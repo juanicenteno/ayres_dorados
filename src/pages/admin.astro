@@ -1,0 +1,26 @@
+---
+import AdminPanel from "../components/Admin/AdminPanel.jsx";
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<link rel="icon" type="image" href="/favicon.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<title>Panel de reservas | Ayres Dorados</title>
+	</head>
+	<body>
+		<AdminPanel client:only="react" />
+	</body>
+</html>
+
+<style is:global>
+	* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+	body { background: #f3f4f6; color: #1f2937; }
+	@media print { body { background: #fff; } }
+</style>

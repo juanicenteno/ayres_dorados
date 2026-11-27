@@ -1,4 +1,7 @@
-header {
+/* Scopeado a #header: como selector de elemento le pegaba a TODOS los
+   <header> del sitio (Viandas, Gallery, AdminPanel) y los recortaba a
+   6rem de alto, haciendo que su contenido desbordara. */
+#header {
      width: 100%;
      height: 6rem;
  }
@@ -8,7 +11,8 @@ header {
  }
 
  .content_header {
-     width: 90%;
+     width: var(--site-container);
+     max-width: var(--site-container-max);
      display: flex;
      align-items: center;
      justify-content: space-between;
@@ -120,9 +124,6 @@ header {
           font-weight: 600;
       }
 
-     .content_header {
-         width: 70%;
-     }
      .mobile_nav.active{
         display: none;
      }

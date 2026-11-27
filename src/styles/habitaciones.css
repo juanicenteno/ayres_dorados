@@ -20,9 +20,10 @@
     display: flex;
     flex-direction: column;
     gap: 3rem;
-    padding: 4rem 1.25rem;
-    max-width: 1200px;
-    margin: 0 auto;
+    padding: var(--site-section-y) 0;
+    width: var(--site-container);
+    max-width: var(--site-container-max);
+    margin-inline: auto;
     font-family: 'Jost', sans-serif;
 }
 
@@ -480,8 +481,6 @@
         flex-wrap: wrap;
         align-items: stretch;
         gap: 2rem;
-        max-width: 1280px;
-        padding: 4rem 1.5rem 0;
     }
 
     .booking-room-item {

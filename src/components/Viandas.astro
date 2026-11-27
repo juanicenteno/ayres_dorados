@@ -1,0 +1,175 @@
+---
+import "../styles/viandas.css";
+
+const bento = [
+    {
+        clase: "vd_card--lg",
+        img: "/pn/viandas.jpeg",
+        alt: "Panes rellenos elaborados en la cocina de Punta Norte",
+        kicker: "01",
+        titulo: "Viandas para empresas",
+        texto: "Viandas diarias para tu equipo, con entrega en obra, oficina o campamento. Elaboradas en cocina propia y trasladadas con cadena de frío certificada SENASA.",
+    },
+    {
+        clase: "",
+        img: "/pn/comedor.jpeg",
+        alt: "Comedor de Punta Norte frente al mar, lleno de personal de obra almorzando",
+        kicker: "02",
+        titulo: "Almuerzos ejecutivos",
+        texto: "Menú del día frente al mar, pensado para la jornada laboral: servicio ágil y tarifa corporativa.",
+    },
+    {
+        clase: "",
+        img: "/pn/asado.jpeg",
+        alt: "Fuentes de asado y achuras preparadas para un servicio de catering",
+        kicker: "03",
+        titulo: "Catering para obras y eventos",
+        texto: "Desde brunch ejecutivo hasta comedor completo para cuadrillas. La misma cocina que atendió operaciones de más de 1.000 personas.",
+    },
+];
+
+const credenciales = [
+    { dato: "2003", label: "Desde" },
+    { dato: "SENASA", label: "Cadena de frío certificada" },
+    { dato: "+1.000", label: "Cubiertos por servicio" },
+];
+---
+
+<!-- Marca que hay JS ANTES del primer paint: el estado oculto del reveal
+     sólo se aplica si esta clase existe. Sin JS, la sección se ve igual. -->
+<script is:inline>document.documentElement.classList.add('vd-js');</script>
+
+<section id="viandas" class="vd">
+    <div class="vd_grain" aria-hidden="true"></div>
+
+    <div class="vd_inner">
+
+        <!-- ─── Encabezado compacto (sólo tipografía) ──────────── -->
+        <header class="vd_hero" data-vd-reveal>
+            <span class="vd_pill">Viandas &amp; Almuerzos Ejecutivos</span>
+            <h2 class="vd_title">La cocina de<br /><em>Punta Norte</em></h2>
+            <p class="vd_lead">
+                Detrás del restaurante del lodge está
+                <a href="https://puntanortesrl.com" target="_blank" rel="noopener">Punta Norte SRL</a>:
+                la misma cocina que alimenta yacimientos, obras e instituciones
+                en Chubut, Santa Cruz y Río Negro.
+            </p>
+            <a
+                class="vd_cta"
+                href="https://wa.me/5492966634170?text=Hola%2C%20quer%C3%ADa%20consultar%20por%20el%20servicio%20de%20viandas%20para%20empresas."
+                target="_blank"
+                rel="noopener"
+            >
+                <span class="vd_cta_label">Consultar por viandas</span>
+                <span class="vd_cta_icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17 17 7" /><path d="M9 7h8v8" />
+                    </svg>
+                </span>
+            </a>
+        </header>
+
+        <!-- ─── Bento asimétrico ───────────────────────────────── -->
+        <ul class="vd_bento">
+            {bento.map((b) => (
+                <li class={`vd_card ${b.clase}`} data-vd-reveal>
+                    <div class="vd_card_media">
+                        <img src={b.img} alt={b.alt} loading="lazy" decoding="async" />
+                    </div>
+                    <div class="vd_card_body">
+                        <span class="vd_card_kicker">{b.kicker}</span>
+                        <h3>{b.titulo}</h3>
+                        <p>{b.texto}</p>
+                    </div>
+                </li>
+            ))}
+
+            <!-- Franja ancha: la cocina propia (delantal Punta Norte) -->
+            <li class="vd_card vd_card--strip" data-vd-reveal>
+                <div class="vd_card_media">
+                    <img
+                        src="/pn/cocina.jpg"
+                        alt="Cocinero con delantal de Punta Norte preparando verduras en la cocina"
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </div>
+                <div class="vd_card_body">
+                    <h3>Cocina propia, equipo propio</h3>
+                    <p>Todo se elabora en nuestras cocinas, con personal capacitado y bajo Buenas Prácticas de Manufactura.</p>
+                </div>
+            </li>
+        </ul>
+
+        <!-- ─── Respaldo: logos + credenciales ─────────────────── -->
+        <aside class="vd_respaldo" data-vd-reveal>
+            <div class="vd_respaldo_in">
+                <div class="vd_marcas">
+                    <a class="vd_logo" href="https://puntanortesrl.com" target="_blank" rel="noopener">
+                        <img src="/punta_norte.png" alt="Punta Norte SRL" width="917" height="259" loading="lazy" />
+                    </a>
+                    <img
+                        class="vd_iram"
+                        src="/iram-14201.png"
+                        alt="Certificación IRAM 14201:2007 en Servicios de Comidas y BPM"
+                        width="480"
+                        height="242"
+                        loading="lazy"
+                    />
+                </div>
+                <dl class="vd_creds">
+                    {credenciales.map((c) => (
+                        <div class="vd_cred">
+                            <dt>{c.dato}</dt>
+                            <dd>{c.label}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+        </aside>
+
+    </div>
+</section>
+
+<script>
+    const initViandasReveal = () => {
+        const nodes = document.querySelectorAll('[data-vd-reveal]');
+        if (!nodes.length) return;
+
+        const show = (el: Element, delay = 0) => {
+            if (el.classList.contains('is-in')) return;
+            (el as HTMLElement).style.transitionDelay = `${delay}ms`;
+            el.classList.add('is-in');
+        };
+
+        if (!('IntersectionObserver' in window)) {
+            nodes.forEach((n) => show(n));
+            return;
+        }
+
+        const io = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry, i) => {
+                    if (!entry.isIntersecting) return;
+                    show(entry.target, Math.min(i, 3) * 90);
+                    io.unobserve(entry.target);
+                });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0 }
+        );
+
+        nodes.forEach((n) => io.observe(n));
+
+        // Red de seguridad: si por un reflow tardío (imágenes lazy, fuentes)
+        // algún elemento nunca intersecta, igual se muestra. Nada queda oculto.
+        window.setTimeout(() => {
+            nodes.forEach((n) => {
+                show(n);
+                io.unobserve(n);
+            });
+        }, 2500);
+    };
+
+    initViandasReveal();
+    document.addEventListener('astro:page-load', initViandasReveal);
+</script>

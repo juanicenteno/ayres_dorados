@@ -1,0 +1,499 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap');
+
+/* ════════════════════════════════════════════════════════════════════
+   VIANDAS · "Editorial Luxury" + bento asimétrico
+   Paleta heredada de home.css / habitaciones.css
+════════════════════════════════════════════════════════════════════ */
+.vd {
+    --vd-cream: #fdfbf7;
+    --vd-stone: #e8e2d9;
+    --vd-gold: #b08d57;
+    --vd-gold-lt: #c9a96e;
+    --vd-ink: #1e1c19;
+    --vd-ink-60: rgba(30, 28, 25, 0.6);
+    --vd-hair: rgba(30, 28, 25, 0.08);
+    --vd-spring: cubic-bezier(0.32, 0.72, 0, 1);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--vd-cream);
+    padding: var(--site-section-y) 0;
+}
+
+/* Film grain editorial (rasterizado una vez, sin blur ni repaints) */
+.vd_grain {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+}
+
+/* Halo dorado difuso detrás del encabezado */
+.vd::before {
+    content: '';
+    position: absolute;
+    top: -16rem;
+    right: -12rem;
+    width: 36rem;
+    height: 36rem;
+    z-index: -2;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(176, 141, 87, 0.13), transparent 68%);
+    pointer-events: none;
+}
+
+.vd_inner {
+    width: var(--site-container);
+    max-width: var(--site-container-max);
+    margin-inline: auto;
+}
+
+/* ─── Reveal al entrar en viewport ───────────────────────────────── */
+/* El estado oculto se aplica SÓLO si hay JS (clase .vd-js en <html>).
+   Sin JS, o si el script falla, el contenido se ve normalmente. */
+.vd-js [data-vd-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 2.5rem, 0);
+    filter: blur(8px);
+    transition:
+        opacity 900ms var(--vd-spring),
+        transform 900ms var(--vd-spring),
+        filter 900ms var(--vd-spring);
+}
+
+.vd-js [data-vd-reveal].is-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   ENCABEZADO COMPACTO
+   Sólo tipografía: las credenciales viven en .vd_respaldo y las fotos
+   en el bento, así que acá no se repite nada.
+════════════════════════════════════════════════════════════════════ */
+.vd_hero {
+    max-width: 60ch;
+}
+
+.vd_pill {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--vd-gold);
+    border: 1px solid rgba(176, 141, 87, 0.35);
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.vd_title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 300;
+    color: var(--vd-ink);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0 0 1.25rem;
+}
+
+.vd_title em {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--vd-gold);
+}
+
+.vd_lead {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--vd-ink-60);
+    margin: 0 0 2rem;
+}
+
+.vd_lead a {
+    color: var(--vd-ink);
+    text-decoration: none;
+    box-shadow: inset 0 -1px 0 0 var(--vd-gold);
+    transition: color 420ms var(--vd-spring), box-shadow 420ms var(--vd-spring);
+}
+
+.vd_lead a:hover {
+    color: var(--vd-gold);
+    box-shadow: inset 0 -2px 0 0 var(--vd-gold);
+}
+
+/* ─── CTA: pill con icono anidado ────────────────────────────────── */
+.vd_cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.75rem;
+    border-radius: 999px;
+    background: var(--vd-ink);
+    text-decoration: none;
+    transition: transform 420ms var(--vd-spring), box-shadow 420ms var(--vd-spring);
+    box-shadow: 0 1px 2px rgba(30, 28, 25, 0.16), 0 12px 30px -12px rgba(30, 28, 25, 0.5);
+}
+
+.vd_cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 1px 2px rgba(30, 28, 25, 0.2), 0 20px 40px -14px rgba(30, 28, 25, 0.55);
+}
+
+.vd_cta:active {
+    transform: scale(0.985);
+}
+
+.vd_cta_label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.vd_cta_icon {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    transition: transform 420ms var(--vd-spring), background-color 420ms var(--vd-spring);
+}
+
+.vd_cta_icon svg {
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+.vd_cta:hover .vd_cta_icon {
+    background: var(--vd-gold);
+    transform: translate3d(2px, -2px, 0) scale(1.06);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   BENTO ASIMÉTRICO
+════════════════════════════════════════════════════════════════════ */
+.vd_bento {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.vd_card {
+    position: relative;
+    overflow: hidden;
+    min-height: 19rem;
+    border-radius: 1.5rem;
+    border: 1px solid var(--vd-hair);
+    background: var(--vd-ink);
+    box-shadow: 0 24px 48px -28px rgba(30, 28, 25, 0.4);
+    transition: transform 700ms var(--vd-spring), box-shadow 700ms var(--vd-spring);
+}
+
+.vd_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 34px 60px -28px rgba(30, 28, 25, 0.5);
+}
+
+.vd_card_media {
+    position: absolute;
+    inset: 0;
+}
+
+.vd_card_media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition: transform 1100ms var(--vd-spring);
+}
+
+.vd_card:hover .vd_card_media img {
+    transform: scale(1.08);
+}
+
+/* Scrim para legibilidad del texto */
+.vd_card_media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(18, 17, 15, 0.92) 0%,
+        rgba(18, 17, 15, 0.62) 38%,
+        rgba(18, 17, 15, 0.12) 72%,
+        rgba(18, 17, 15, 0.04) 100%
+    );
+}
+
+.vd_card_body {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.75rem;
+}
+
+.vd_card_kicker {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    color: var(--vd-gold-lt);
+    margin-bottom: 0.7rem;
+}
+
+.vd_card_body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.15;
+    margin: 0 0 0.65rem;
+}
+
+.vd_card_body p {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.76);
+    margin: 0;
+    max-width: 42ch;
+}
+
+/* ─── Franja ancha "cocina propia" ───────────────────────────────── */
+.vd_card--strip {
+    min-height: 15rem;
+}
+
+/* encuadra el delantal con el logo de Punta Norte, que queda en el
+   tercio superior derecho de la toma original */
+.vd_card--strip .vd_card_media img {
+    object-position: 55% 30%;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   RESPALDO · doble bisel sobre fondo oscuro
+════════════════════════════════════════════════════════════════════ */
+.vd_respaldo {
+    margin-top: 1.25rem;
+    padding: 0.5rem;
+    border-radius: 1.75rem;
+    background: rgba(30, 28, 25, 0.06);
+    border: 1px solid var(--vd-hair);
+}
+
+.vd_respaldo_in {
+    border-radius: calc(1.75rem - 0.5rem);
+    background: var(--vd-ink);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    padding: 2.25rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.vd_marcas {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.vd_logo {
+    display: block;
+    padding: 0.9rem 1.2rem;
+    border-radius: 0.9rem;
+    background: #fff;
+    transition: transform 520ms var(--vd-spring);
+}
+
+.vd_logo:hover {
+    transform: translateY(-3px);
+}
+
+.vd_logo img {
+    display: block;
+    width: 160px;
+    height: auto;
+}
+
+.vd_iram {
+    display: block;
+    width: 78px;
+    height: auto;
+    padding: 0.5rem;
+    border-radius: 0.7rem;
+    background: #fff;
+}
+
+.vd_creds {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem 0.75rem;
+    width: 100%;
+}
+
+.vd_cred {
+    text-align: center;
+    position: relative;
+}
+
+.vd_cred dt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--vd-gold-lt);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+}
+
+.vd_cred dd {
+    margin: 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+    /* separador hairline entre credenciales */
+    .vd_cred + .vd_cred::before {
+        content: '';
+        position: absolute;
+        left: -0.4rem;
+        top: 0.25rem;
+        bottom: 0.25rem;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    .vd_respaldo_in {
+        flex-direction: row;
+        gap: 2.5rem;
+        padding: 2.25rem 2.5rem;
+    }
+
+    .vd_bento {
+        grid-template-columns: repeat(12, 1fr);
+        grid-auto-rows: 14rem;
+        gap: 1.5rem;
+    }
+
+    .vd_card {
+        grid-column: span 6;
+        min-height: 0;
+    }
+
+    .vd_card--lg {
+        grid-column: span 12;
+        grid-row: span 2;
+    }
+
+    .vd_card--strip {
+        grid-column: span 12;
+        min-height: 0;
+    }
+
+    .vd_card--lg .vd_card_body {
+        padding: 2.5rem;
+    }
+
+    .vd_card--lg .vd_card_body h3 {
+        font-size: 2.1rem;
+    }
+
+    .vd_card--lg .vd_card_body p {
+        font-size: 0.85rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .vd_bento {
+        margin-top: 4rem;
+    }
+
+    /* 7 / 5 asimétrico — .vd_card va primero: misma especificidad que
+       .vd_card--lg, así que el orden define cuál gana */
+    .vd_card {
+        grid-column: span 5;
+    }
+
+    .vd_card--lg {
+        grid-column: span 7;
+        grid-row: span 2;
+    }
+
+    .vd_card--strip {
+        grid-column: span 12;
+    }
+
+    .vd_logo img {
+        width: 190px;
+    }
+
+    .vd_iram {
+        width: 88px;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   ACCESIBILIDAD
+════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+    /* debe igualar la especificidad de .vd-js [data-vd-reveal] para ganarle */
+    .vd-js [data-vd-reveal],
+    .vd-js [data-vd-reveal].is-in {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+
+    .vd_card,
+    .vd_card:hover,
+    .vd_card_media img,
+    .vd_card:hover .vd_card_media img,
+    .vd_cta,
+    .vd_cta:hover,
+    .vd_cta_icon,
+    .vd_cta:hover .vd_cta_icon,
+    .vd_logo,
+    .vd_logo:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+.vd_cta:focus-visible,
+.vd_logo:focus-visible,
+.vd_lead a:focus-visible {
+    outline: 2px solid var(--vd-gold);
+    outline-offset: 3px;
+}

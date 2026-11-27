@@ -17,3 +17,35 @@ a {
     text-decoration: none;
     color: inherit;
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   SISTEMA DE LAYOUT
+   Una sola fuente de verdad para el ancho de contenido y el ritmo
+   vertical. Todas las secciones se alinean sobre la misma grilla:
+   mismo borde izquierdo y derecho en cualquier viewport.
+════════════════════════════════════════════════════════════════════ */
+:root {
+    /* Ancho del contenido: 90% hasta llegar al tope de 1240px.
+       Por debajo de 1378px manda el 90% (gutter proporcional);
+       por encima, el contenido se centra y deja de crecer. */
+    --site-container: 90%;
+    --site-container-max: 1240px;
+
+    /* Ritmo vertical de las secciones. El espacio entre dos secciones
+       es la suma de sus paddings, así que siempre es predecible. */
+    --site-section-y: 4rem;
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --site-section-y: 6rem;
+    }
+}
+
+/* Contenedor estándar. Se aplica vía esta clase o replicando estas
+   tres propiedades en el selector propio de cada sección. */
+.u-container {
+    width: var(--site-container);
+    max-width: var(--site-container-max);
+    margin-inline: auto;
+}

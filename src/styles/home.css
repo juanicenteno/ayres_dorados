@@ -18,17 +18,16 @@
 ════════════════════════════════════════════════════════════════════ */
 .home_muchText {
     background-color: var(--cream);
-    padding: 4rem 0;
-    margin: 4rem 0;
+    padding: var(--site-section-y) 0;
     position: relative;
 }
 
 
 
 .text_container {
-    width: 90%;
-    /* max-width: 720px; */
-    margin: 0 auto;
+    width: var(--site-container);
+    max-width: var(--site-container-max);
+    margin-inline: auto;
     position: relative;
 }
 
@@ -83,6 +82,9 @@
     font-size: 0.9rem;
     line-height: 1.85;
     font-weight: 300;
+    /* el contenedor mide 1240px: sin tope de medida las líneas
+       superaban los 150 caracteres y se volvían difíciles de leer */
+    max-width: 70ch;
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -91,6 +93,10 @@
 .loacation_text_home {
     display: flex;
     flex-direction: column;
+    width: var(--site-container);
+    max-width: var(--site-container-max);
+    margin-inline: auto;
+    margin-bottom: var(--site-section-y);
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -267,15 +273,9 @@
 }
 
 @media (min-width: 1024px) {
-    .home_muchText {
-        padding: 6rem 0;
-    }
-
 
     .loacation_text_home {
         flex-direction: row;
-        width: 90%;
-        margin: 0 auto 5rem;
         gap: 0;
         box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
     }

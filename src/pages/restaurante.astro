@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Viandas from '../components/Viandas.astro';
 import '../styles/restaurante.css';
 
 const menuItems = {
@@ -43,6 +44,8 @@ const menuItems = {
                     Ubicado frente al mar, ofrece una experiencia donde el paisaje se convierte en el complemento perfecto de cada comida. Ya sea para comenzar la mañana con un desayuno, compartir un almuerzo o disfrutar de una cena al atardecer, cada visita invita a relajarse y conectar con la tranquilidad de la costa.
                     <br /><br />
                     Con una propuesta gastronómica cuidadosamente elaborada, atención personalizada y vistas privilegiadas al mar, nuestro restaurante es el lugar ideal para vivir una experiencia inolvidable en la costa patagónica.
+                    <br /><br />
+                    Además del servicio a la carta, elaboramos <strong>almuerzos ejecutivos y viandas para empresas</strong>, con la experiencia y los estándares de Punta Norte SRL.
                 </p>
             </div>
             <div class="restaurant-intro-image">
@@ -98,6 +101,9 @@ const menuItems = {
             <p class="restaurant-menu-note">* Contamos con opciones vegetarianas, veganas y libres de gluten (Sintacc). Por favor consulte a nuestro personal.</p>
         </div>
     </section>
+
+    <!-- ─── Viandas & Almuerzos Ejecutivos ─────────────────── -->
+    <Viandas />
 
     <!-- ─── Info, Horarios y Reservas ──────────────────────── -->
     <section class="restaurant-info-section">

@@ -13,14 +13,14 @@
 
 .restaurant-preview-section {
     background-color: var(--cream);
-    padding: 5rem 0;
-    margin: 4rem 0;
+    padding: var(--site-section-y) 0;
     position: relative;
 }
 
 .restaurant-preview-container {
-    width: 80%;
-    margin: 0 auto;
+    width: var(--site-container);
+    max-width: var(--site-container-max);
+    margin-inline: auto;
     display: flex;
     flex-direction: column;
     gap: 3rem;
@@ -161,13 +161,8 @@
 }
 
 @media (min-width: 1024px) {
-    .restaurant-preview-section {
-        padding: 6rem 0;
-    }
-
     .restaurant-preview-container {
         flex-direction: row;
-        width: 80%;
         gap: 4rem;
     }
 

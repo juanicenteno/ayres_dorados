@@ -41,7 +41,8 @@ p {
 
 .img_text {
     z-index: 1;
-    width: 90%;
+    width: var(--site-container);
+    max-width: var(--site-container-max);
     animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -68,8 +69,10 @@ p {
     font-weight: 600;
     display: flex;
     width: 100%;
+    /* sin tope, el botón se estiraba a todo el ancho del contenedor */
+    max-width: 20rem;
     height: 3rem;
-    margin: auto;
+    margin-right: auto;
     background-color: #bf9766;
     align-items: center;
     justify-content: center;
@@ -82,8 +85,3 @@ p {
     background-color: #896b47;
 }
 
-@media (min-width: 1024px){
-    .img_text{
-        width: 70%;
-    }
-}
