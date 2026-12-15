@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import styles from "./Booking.module.css";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 import { getBookingUrl } from "../../utils/booking";
 
 // ---- Componente DatePicker ----
@@ -151,8 +151,6 @@ function Booking({ hotelId = "3176", roomId = "12899" }) {
 
   return (
     <>
-      <Toaster position="bottom-center" />
-
       {/* ─── Booking Mobile (drawer fijo en bottom) ─── */}
       <div className={`${styles.disponibilidad} ${searchOpen ? "active" : ""}`}>
         <span className={styles.span} onClick={() => setSearchOpen(!searchOpen)}>

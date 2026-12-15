@@ -2,6 +2,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Booking from "../components/Booking/Booking.jsx";
+import AppToaster from "../components/AppToaster.jsx";
 import "../styles/index.css";
 import "../styles/gtranslate.css";
 import { ClientRouter } from 'astro:transitions';
@@ -39,6 +40,7 @@ const {
 		<Header />
 		<slot />
 		<Booking client:idle />
+		<AppToaster client:load />
 		<Footer />
 		<div class="gtranslate_wrapper" transition:persist="gtranslate"></div>
 
